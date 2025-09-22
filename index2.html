@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sei Laser - Rivoluzione Laser</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@200;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <!-- Background Video -->
+        <div class="hero-background hero-background-video">
+            <video class="hero-video" muted loop playsinline>
+                <source src="imgs/video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="hero-video-mask"></div>
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav class="hero-nav">
+            <div class="nav-container">
+                <!-- Logo -->
+                <div class="logo">
+                    <img src="imgs/logo.png" alt="Sei Laser" class="logo-img">
+                </div>
+                
+                <!-- Navigation Menu -->
+                <ul class="nav-menu">
+                    <li><a href="#inizio" class="active">INIZIO</a></li>
+                    <li><a href="#settori">SETTORI</a></li>
+                    <li><a href="#prodotti">PRODOTTI</a></li>
+                    <li><a href="#storia">STORIA</a></li>
+                    <li><a href="#contatto">CONTATTO</a></li>
+                </ul>
+                
+                <!-- Language Selector -->
+                <div class="language-selector">
+                    <span class="current-lang">IT-IT</span>
+                    <i class="fas fa-chevron-down"></i>
+                    <div class="language-dropdown">
+                        <div class="language-option" data-lang="PT-BR">PT-BR</div>
+                        <div class="language-option" data-lang="EN-US">EN-US</div>
+                        <div class="language-option" data-lang="ES-ES">ES-ES</div>
+                        <div class="language-option" data-lang="IT-IT">IT-IT</div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">RIVOLUZIONE LASER</h1>
+                <p class="hero-subtitle">VERSO NUOVI ORIZZONTI</p>
+            </div>
+            
+            <!-- Statistics -->
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="53">0</div>
+                    <div class="stat-label">PAESI SERVIZI</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="43">0</div>
+                    <div class="stat-label">ANNI DI STORIA</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="7068">0</div>
+                    <div class="stat-label">MACCHINE INSTALLATE</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <img src="icons/arrow.svg" alt="Scroll" class="scroll-arrow">
+            <img src="icons/arrow.svg" alt="Scroll" class="scroll-arrow">
+            <img src="icons/arrow.svg" alt="Scroll" class="scroll-arrow">
+        </div>
+    </section>
+
+    <!-- Photo Section -->
+    <section class="photo-section">
+        <div class="photo-container">
+            <div class="photo-placeholder">
+                <div class="photo-content">
+                    <span class="photo-text">FOTO</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
