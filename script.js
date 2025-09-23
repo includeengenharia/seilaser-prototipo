@@ -75,8 +75,9 @@ function startStatsRotation() {
     }, 2000);
 }
 
-// Initialize hero animations without preloader
-function initHeroAnimations() {
+// Preloader functionality
+function initPreloader() {
+    const preloader = document.querySelector('.preloader');
     const heroSection = document.querySelector('.hero-section');
     const heroTitle = document.querySelector('.hero-title');
     const heroSubtitle = document.querySelector('.hero-subtitle');
@@ -84,64 +85,73 @@ function initHeroAnimations() {
     const scrollIndicator = document.querySelector('.scroll-indicator');
     const heroVideo = document.querySelector('.hero-video');
     
-    // Show hero section immediately
-    heroSection.classList.add('loaded');
-    
-    // Check if video version
-    const isVideoVersion = heroVideo !== null;
-    
-    if (isVideoVersion) {
-        // Video version: Video appears first, then texts after video starts
-        // Start video immediately
-        heroVideo.playbackRate = 0.7; // Reduce speed to 70%
-        heroVideo.play();
-        heroVideo.classList.add('playing');
+    // Hide preloader and show main content after 2 seconds
+    setTimeout(() => {
+        preloader.classList.add('fade-out');
+        heroSection.classList.add('loaded');
         
-        // Wait for video to start playing before showing texts
-        heroVideo.addEventListener('playing', () => {
-            // Animation sequence for video version:
-            // 1. Video is now playing
-            // 2. Title and subtitle (2s after video starts)
+        // Check if video version
+        const isVideoVersion = heroVideo !== null;
+        
+        if (isVideoVersion) {
+            // Video version: Start video after preloader is hidden
+            setTimeout(() => {
+                heroVideo.playbackRate = 0.7; // Reduce speed to 70%
+                heroVideo.play();
+                heroVideo.classList.add('playing');
+                
+                // Wait for video to start playing before showing texts
+                heroVideo.addEventListener('playing', () => {
+                    // Animation sequence for video version:
+                    // 1. Video is now playing
+                    // 2. Title and subtitle (2s after video starts)
+                    setTimeout(() => {
+                        if (heroTitle) heroTitle.classList.add('animate');
+                        if (heroSubtitle) heroSubtitle.classList.add('animate');
+                    }, 2000);
+                    
+                    // 3. Numbers (3.5s after video starts)
+                    setTimeout(() => {
+                        startStatsRotation();
+                    }, 3500);
+                    
+                    // 4. Navbar and scroll indicator together (7s after video starts)
+                    setTimeout(() => {
+                        if (heroNav) heroNav.classList.add('animate');
+                        if (scrollIndicator) scrollIndicator.classList.add('animate');
+                    }, 7000);
+                });
+            }, 500);
+        } else {
+            // Image version: Start animations after preloader
+            // Animation sequence with smooth timing:
+            // 1. Title and subtitle (0.5s after preloader)
             setTimeout(() => {
                 if (heroTitle) heroTitle.classList.add('animate');
                 if (heroSubtitle) heroSubtitle.classList.add('animate');
-            }, 2000);
+            }, 500);
             
-            // 3. Numbers (3.5s after video starts)
+            // 2. Numbers (2s after preloader)
             setTimeout(() => {
                 startStatsRotation();
-            }, 3500);
+            }, 2000);
             
-            // 4. Navbar and scroll indicator together (7s after video starts)
+            // 3. Navbar and scroll indicator together (6s after preloader)
             setTimeout(() => {
                 if (heroNav) heroNav.classList.add('animate');
                 if (scrollIndicator) scrollIndicator.classList.add('animate');
-            }, 7000);
-        });
-    } else {
-        // Image version: Original sequence
-        // Animation sequence with smooth timing:
-        // 1. Title and subtitle (0s)
-        setTimeout(() => {
-            if (heroTitle) heroTitle.classList.add('animate');
-            if (heroSubtitle) heroSubtitle.classList.add('animate');
-        }, 0);
+            }, 6000);
+        }
         
-        // 2. Numbers (1.5s - earlier)
+        // Remove preloader from DOM after transition
         setTimeout(() => {
-            startStatsRotation();
-        }, 1500);
-        
-        // 3. Navbar and scroll indicator together (5.5s - much later for smoother transition)
-        setTimeout(() => {
-            if (heroNav) heroNav.classList.add('animate');
-            if (scrollIndicator) scrollIndicator.classList.add('animate');
-        }, 5500);
-    }
+            preloader.style.display = 'none';
+        }, 1000);
+    }, 2000);
 }
 
-// Initialize hero animations
-initHeroAnimations();
+// Initialize preloader
+initPreloader();
 
 // Smooth scroll for navigation links
 navLinks.forEach(link => {
@@ -237,18 +247,32 @@ window.addEventListener('scroll', () => {
 document.addEventListener('mousemove', (e) => {
     const heroSection = document.querySelector('.hero-section');
     const heroOverlay = document.querySelector('.hero-overlay');
+    const heroVideo = document.querySelector('.hero-video');
     
     if (heroSection && heroOverlay) {
         const x = (e.clientX / window.innerWidth) * 100;
         const y = (e.clientY / window.innerHeight) * 100;
         
-        heroOverlay.style.background = `
-            radial-gradient(circle at ${x}% ${y}%, 
-                rgba(255, 107, 53, 0.1) 0%, 
-                rgba(0, 0, 0, 0.7) 50%, 
-                rgba(0, 0, 0, 0.9) 100%
-            )
-        `;
+        // Check if it's video version for different light effect
+        if (heroVideo) {
+            // Video version: subtle blue light
+            heroOverlay.style.background = `
+                radial-gradient(circle at ${x}% ${y}%, 
+                    rgba(0, 120, 220, 0.08) 0%, 
+                    rgba(0, 0, 0, 0.7) 50%, 
+                    rgba(0, 0, 0, 0.9) 100%
+                )
+            `;
+        } else {
+            // Image version: original orange light
+            heroOverlay.style.background = `
+                radial-gradient(circle at ${x}% ${y}%, 
+                    rgba(255, 107, 53, 0.1) 0%, 
+                    rgba(0, 0, 0, 0.7) 50%, 
+                    rgba(0, 0, 0, 0.9) 100%
+                )
+            `;
+        }
     }
 });
 
